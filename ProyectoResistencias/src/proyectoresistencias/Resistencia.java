@@ -1,6 +1,10 @@
 package proyectoresistencias;
 
-
+/**
+ * Representa una resistencia eléctrica y calcula los colores de sus tres
+ * bandas principales (primer dígito, segundo dígito y multiplicador)
+ * según el código de colores estándar.
+ */
 public class Resistencia {
 
     /** Valor máximo representable con dos dígitos y multiplicador hasta 10^9. */
@@ -30,7 +34,6 @@ public class Resistencia {
         calcularColores();
     }
 
-    
     private void calcularColores() {
         String digitos = Long.toString(valor);
         int d1;
@@ -50,6 +53,26 @@ public class Resistencia {
         this.color1 = TABLA.obtenerColorDigito(d1);
         this.color2 = TABLA.obtenerColorDigito(d2);
         this.multiplicador = TABLA.obtenerColorMultiplicador(exponente);
+    }
+
+    /** @return valor de la resistencia en ohmios */
+    public long getValor() {
+        return valor;
+    }
+
+    /** @return color de la primera banda (primer dígito) */
+    public String getColor1() {
+        return color1;
+    }
+
+    /** @return color de la segunda banda (segundo dígito) */
+    public String getColor2() {
+        return color2;
+    }
+
+    /** @return color de la banda multiplicadora */
+    public String getMultiplicador() {
+        return multiplicador;
     }
 
     /**
